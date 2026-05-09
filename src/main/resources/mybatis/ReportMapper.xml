@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.report.mapper.ReportMapper">
+    <resultMap id="BaseResultMap" type="com.school.report.entity.Report">
+        <id column="id" property="id" />
+        <result column="type" property="type" />
+        <result column="target_id" property="targetId" />
+        <result column="user_id" property="userId" />
+        <result column="content" property="content" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="handle_time" property="handleTime" />
+    </resultMap>
+    
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT * FROM report ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectByStatus" resultMap="BaseResultMap">
+        SELECT * FROM report WHERE status = #{status} ORDER BY create_time DESC
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.comment.mapper.CommentMapper">
+    <resultMap id="BaseResultMap" type="com.school.comment.entity.Comment">
+        <id column="id" property="id" />
+        <result column="goods_id" property="goodsId" />
+        <result column="user_id" property="userId" />
+        <result column="content" property="content" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+    
+    <select id="selectByGoodsId" resultMap="BaseResultMap">
+        SELECT * FROM comment WHERE goods_id = #{goodsId} AND status = 1 ORDER BY create_time DESC
+    </select>
+</mapper>
